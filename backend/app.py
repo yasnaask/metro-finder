@@ -14,13 +14,11 @@ app = Flask(
 )
 
 
-# ─── صفحه اصلی ───────────────────────────────────────────────
 @app.route('/')
 def index():
     return render_template('index.html')
 
 
-# ─── لیست همه ایستگاه‌ها برای dropdown ──────────────────────
 @app.route('/api/stations')
 def api_stations():
     stations = get_stations()
@@ -39,7 +37,6 @@ def api_stations():
     return jsonify(result)
 
 
-# ─── مسیریابی ────────────────────────────────────────────────
 @app.route('/api/route')
 def api_route():
     origin = request.args.get('from')
@@ -75,7 +72,7 @@ def api_route():
     })
 
 
-# ─── نزدیک‌ترین ایستگاه ──────────────────────────────────────
+#  نزدیک‌ترین ایستگاه 
 @app.route('/api/nearest')
 def api_nearest():
     try:
