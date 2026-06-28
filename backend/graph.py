@@ -2,9 +2,6 @@ import json
 import math
 import os
 
-# اینجا دیتای JSON رو می‌خونیم و تبدیل می‌کنیم به گراف
-# ساختار داده‌مون یه دیکشنری تو دیکشناریه - ساده ولی کارساز
-
 DATA_PATH = os.path.join(os.path.dirname(__file__), 'stations.json')
 
 _stations = None
