@@ -1,13 +1,9 @@
-// اینجا همه منطق سمت کلاینته
-// نقشه رو می‌سازیم، ایستگاه‌ها رو لود می‌کنیم، مسیر رو نشون می‌دیم
-
 const state = {
   stations: [],    // همه ایستگاه‌ها
   routeLayer: null, // لایه مسیر روی نقشه
   markers: [],     // مارکرهای روی نقشه
 };
 
-// ─── ساخت نقشه ───────────────────────────────────────────
 const map = L.map('map', {
   center: [35.6892, 51.3890], // مرکز تهران
   zoom: 12,
@@ -23,7 +19,6 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 
 
-// ─── لود ایستگاه‌ها از API ──────────────────────────────
 async function loadStations() {
   try {
     const res = await fetch('/api/stations');
@@ -70,7 +65,6 @@ function drawStationsOnMap() {
 }
 
 
-// ─── مسیریابی ────────────────────────────────────────────
 document.getElementById('btn-find').addEventListener('click', async () => {
   const from = document.getElementById('sel-from').value;
   const to = document.getElementById('sel-to').value;
@@ -105,13 +99,11 @@ document.getElementById('btn-find').addEventListener('click', async () => {
 });
 
 
-// ─── نمایش نتیجه ─────────────────────────────────────────
 function showResult(data) {
   const card = document.getElementById('result-card');
   const statsRow = document.getElementById('stats-row');
   const stepsList = document.getElementById('steps-list');
 
-  // آمار کلی
   statsRow.innerHTML = `
     <div class="stat-box">
       <div class="stat-val">${data.total_stations}</div>
@@ -141,7 +133,6 @@ function showResult(data) {
       ? `<span class="transfer-badge">تعویض خط</span>`
       : '';
 
-    // آیکون‌های امکانات
     const amenities = [
       step.amenities.atm ? '🏧' : '',
       step.amenities.wifi ? '📶' : '',
@@ -170,16 +161,13 @@ function showResult(data) {
   card.classList.remove('hidden');
 }
 
-// ─── رسم مسیر روی نقشه ───────────────────────────────────
 function drawRoute(path) {
-  // مسیر قبلی رو پاک کن
   if (state.routeLayer) {
     map.removeLayer(state.routeLayer);
   }
 
   const coords = path.map(s => [s.lat, s.lon]);
 
-  // خط مسیر
   state.routeLayer = L.layerGroup().addTo(map);
 
   // بین هر دو ایستگاه متوالی یه خط با رنگ خط مترو می‌کشیم
@@ -207,7 +195,6 @@ function drawRoute(path) {
 }
 
 
-// ─── موقعیت کاربر ────────────────────────────────────────
 document.getElementById('btn-locate').addEventListener('click', () => {
   if (!navigator.geolocation) {
     showError('مرورگرت GPS نداره یا اجازه نداده');
@@ -248,7 +235,6 @@ document.getElementById('btn-locate').addEventListener('click', () => {
 });
 
 
-// ─── جابجایی مبدا و مقصد ─────────────────────────────────
 document.getElementById('btn-swap').addEventListener('click', () => {
   const from = document.getElementById('sel-from');
   const to = document.getElementById('sel-to');
@@ -256,7 +242,6 @@ document.getElementById('btn-swap').addEventListener('click', () => {
 });
 
 
-// ─── توابع کمکی ──────────────────────────────────────────
 function showError(msg) {
   const box = document.getElementById('error-box');
   box.textContent = '⚠️ ' + msg;
@@ -272,5 +257,4 @@ function hideResult() {
 }
 
 
-// ─── شروع ────────────────────────────────────────────────
 loadStations();
