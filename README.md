@@ -1,3 +1,5 @@
+
+
 <div align="center">
 
 # 🚇 متروفایندر تهران
@@ -57,7 +59,7 @@ python3 app.py
 | Endpoint | توضیح |
 |----------|-------|
 | `GET /api/stations` | لیست همه ایستگاه‌ها |
-| `GET /api/route?from=X&to=Y` | مسیریابی بین دو ایستگاه |
+| `GET /api/route?from=X&to=Y` | مسیریابی بین دو ایستگاه (X و Y: `id` ایستگاه‌ها) |
 | `GET /api/nearest?lat=X&lon=Y` | نزدیک‌ترین ایستگاه به مختصات |
 
 ## 🙏 تشکر
@@ -65,4 +67,3 @@ python3 app.py
 داده‌های ایستگاه‌های مترو از پروژه عالی
 [tehran-metro-data](https://github.com/mostafa-kheibary/tehran-metro-data)
 گرفته شده. ممنون از زحماتشون 🙌
-
